@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_axe.png",
+      "file": "justtiers:item/diamond_axe.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/end_crystal.png",
+      "file": "justtiers:item/end_crystal.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/mace.png",
+      "file": "justtiers:item/mace.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/netherite_helmet.png",
+      "file": "justtiers:item/netherite_helmet.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -47,7 +47,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/ender_pearl.png",
+      "file": "justtiers:item/ender_pearl.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -56,7 +56,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_sword.png",
+      "file": "justtiers:item/diamond_sword.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -74,7 +74,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_axe.png",
+      "file": "justtiers:item/diamond_axe.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -83,7 +83,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/tnt_minecart.png",
+      "file": "justtiers:item/tnt_minecart.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -92,7 +92,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_chestplate.png",
+      "file": "justtiers:item/diamond_chestplate.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -101,7 +101,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/mace.png",
+      "file": "justtiers:item/mace.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -110,7 +110,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/netherite_helmet.png",
+      "file": "justtiers:item/netherite_helmet.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -128,7 +128,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/ender_pearl.png",
+      "file": "justtiers:item/ender_pearl.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -146,7 +146,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_sword.png",
+      "file": "justtiers:item/diamond_sword.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -164,7 +164,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/end_crystal.png",
+      "file": "justtiers:item/end_crystal.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -182,7 +182,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/bow.png",
+      "file": "justtiers:item/bow.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -191,7 +191,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/creeper_spawn_egg.png",
+      "file": "justtiers:item/creeper_spawn_egg.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -209,7 +209,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond.png",
+      "file": "justtiers:item/diamond.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -218,7 +218,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_chestplate.png",
+      "file": "justtiers:item/diamond_chestplate.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -227,7 +227,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/elytra.png",
+      "file": "justtiers:item/elytra.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -236,7 +236,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/compass_19.png",
+      "file": "justtiers:item/compass_19.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -245,7 +245,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/tnt_minecart.png",
+      "file": "justtiers:item/tnt_minecart.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -254,7 +254,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/golden_apple.png",
+      "file": "justtiers:item/golden_apple.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -272,7 +272,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/trident.png",
+      "file": "justtiers:item/trident.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -281,7 +281,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_axe.png",
+      "file": "justtiers:item/diamond_axe.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -290,7 +290,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/minecart.png",
+      "file": "justtiers:item/minecart.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -299,7 +299,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_helmet.png",
+      "file": "justtiers:item/diamond_helmet.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -308,7 +308,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/elytra.png",
+      "file": "justtiers:item/elytra.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -326,7 +326,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/netherite_chestplate.png",
+      "file": "justtiers:item/netherite_chestplate.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -335,7 +335,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/pufferfish.png",
+      "file": "justtiers:item/pufferfish.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -344,7 +344,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/ender_pearl.png",
+      "file": "justtiers:item/ender_pearl.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -362,7 +362,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_shovel.png",
+      "file": "justtiers:item/diamond_shovel.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -380,7 +380,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/end_crystal.png",
+      "file": "justtiers:item/end_crystal.png",
       "ascent": 8,
       "height": 8,
       "chars": [

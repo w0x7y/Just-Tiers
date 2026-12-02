@@ -8,9 +8,8 @@ Just-Tiers is a client-side Fabric mod, so there's nothing to install on the ser
 
 ![Live tiers on ranked players' nametags](Modrinth/gallery/nametags.jpg)
 
-The latest version is 1.2.3, which switches gamemode icons to Minecraft's built-in item textures
-and runtime composites so they follow your active resource packs
-([release notes](docs/releases/v1.2.3.md)). It runs on Minecraft 1.21.10 through 26.3.
+Just-Tiers 1.2.4 fixes gamemode icons that use animated item textures.
+It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.2.4.md)
 
 ## What you get
 
@@ -231,7 +230,7 @@ history, not instructions.
 
 To add a gamemode, register it in `tier/Gamemodes.java`, map it in `tools/gen_font_provider.py`
 to a built-in `minecraft:` texture identifier (or add a runtime composite in
-`render/model/PixelArt.java` and `render/CompositeIcons.java`), then run
+`render/model/PixelArt.java` and `render/IconTextures.java`), then run
 `python3 tools/gen_font_provider.py` and `./gradlew check`. Do not ship textures copied from
 Minecraft, other mods or the tier sites.
 

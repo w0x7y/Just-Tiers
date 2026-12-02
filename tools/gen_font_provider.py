@@ -18,9 +18,8 @@ SITES = {
                            "uhc", "vanilla"]),
 }
 
-# Gamemodes that map directly to built-in vanilla Minecraft textures (referenced by
-# resource identifier, never copied into the mod JAR). Every target texture here
-# exists across all supported Minecraft versions (1.21.10+).
+# These built-in textures exist across all supported Minecraft versions (1.21.10+)
+# and are never copied into the mod JAR.
 VANILLA_TEXTURES = {
     "axe": "minecraft:item/diamond_axe.png",
     "bed": "minecraft:block/red_wool.png",
@@ -51,7 +50,7 @@ VANILLA_TEXTURES = {
 }
 
 # Gamemodes synthesized at runtime from the player's active vanilla textures
-# (see render/CompositeIcons.java and render/model/PixelArt.java).
+# (see render/IconTextures.java and render/model/PixelArt.java).
 COMPOSITE_TEXTURES = {
     "pot": "justtiers:composite/pot.png",
     "debuff": "justtiers:composite/debuff.png",
@@ -74,6 +73,9 @@ def main():
             texture = VANILLA_TEXTURES.get(slug) or COMPOSITE_TEXTURES.get(slug)
             if texture is None:
                 raise KeyError(f"no texture mapping for {site}/{slug}")
+            if texture.startswith("minecraft:item/"):
+                # Route item sheets through the Just-Tiers font loader for first-frame cropping.
+                texture = "justtiers:" + texture.removeprefix("minecraft:")
             providers.append({
                 "type": "bitmap",
                 "file": texture,

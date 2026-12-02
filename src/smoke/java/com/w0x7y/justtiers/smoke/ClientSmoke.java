@@ -1,6 +1,9 @@
 package com.w0x7y.justtiers.smoke;
 
+import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.serialization.JsonOps;
 import com.w0x7y.justtiers.JustTiersClient;
 import com.w0x7y.justtiers.api.TierSource;
 import com.w0x7y.justtiers.cache.TierCache;
@@ -21,10 +24,17 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.font.providers.BitmapProvider;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -33,13 +43,17 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.scores.PlayerTeam;
 
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -64,6 +78,7 @@ public final class ClientSmoke implements ClientModInitializer {
             if (System.nanoTime() > deadline) throw new AssertionError("Client smoke timed out at stage " + stage);
             ticks++;
             if (stage == 0 && client.isGameLoadFinished() && client.gui.overlay() == null && ticks > 40) {
+                checkAnimatedItemIcon(client);
                 installControlledState();
                 LevelSettings settings = new LevelSettings("Just-Tiers smoke", GameType.CREATIVE,
                         new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true,
@@ -92,6 +107,40 @@ public final class ClientSmoke implements ClientModInitializer {
             }
         } catch (Throwable failure) {
             finish(client, failure);
+        }
+    }
+
+    private void checkAnimatedItemIcon(Minecraft client) throws IOException {
+        int axeGlyph = 0xe101;
+        Identifier font = Identifier.fromNamespaceAndPath("justtiers", "font/icons.json");
+        BitmapProvider.Definition definition;
+        try (var reader = new InputStreamReader(client.getResourceManager().open(font), StandardCharsets.UTF_8)) {
+            var provider = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("providers")
+                    .asList().stream().map(entry -> entry.getAsJsonObject())
+                    .filter(entry -> entry.getAsJsonArray("chars").get(0).getAsString().codePointAt(0) == axeGlyph)
+                    .findFirst().orElseThrow();
+            definition = BitmapProvider.Definition.CODEC.codec().parse(JsonOps.INSTANCE, provider).getOrThrow();
+        }
+
+        Path pack = report.resolveSibling("animated-icon-fixture");
+        Path texture = pack.resolve("assets/minecraft/textures/item/diamond_axe.png");
+        Files.createDirectories(texture.getParent());
+        var location = new PackLocationInfo("animated-icon-fixture", Component.empty(), PackSource.DEFAULT,
+                Optional.empty());
+        try (var resources = new MultiPackResourceManager(PackType.CLIENT_RESOURCES,
+                List.of(new PathPackResources(location, pack)))) {
+            for (int size : List.of(16, 32)) {
+                try (var sheet = new NativeImage(size, 512, true)) {
+                    // The first frame is half opaque. The later frames reach the right edge.
+                    sheet.fillRect(0, 0, size / 2, size, 0xFFFFFFFF);
+                    sheet.fillRect(0, size, size, 512 - size, 0xFFFFFFFF);
+                    sheet.writeToFile(texture);
+                }
+                try (var provider = definition.unpack().left().orElseThrow().load(resources)) {
+                    float advance = provider.getGlyph(axeGlyph).info().getAdvance();
+                    check(advance == 5, size + "px-wide animated item glyph uses only its first square frame");
+                }
+            }
         }
     }
 

@@ -76,7 +76,10 @@ class ResourceContractTest {
         for (Gamemode mode : Gamemodes.ALL) {
             String file = glyphs.get(String.valueOf(mode.icon().orElseThrow()));
             assertNotNull(file, mode.source() + "/" + mode.slug());
-            if (file.startsWith("minecraft:")) {
+            if (file.startsWith("justtiers:item/")) {
+                assertReadablePng("assets/minecraft/textures/" + file.substring("justtiers:".length()), file);
+            } else if (file.startsWith("minecraft:")) {
+                assertFalse(file.startsWith("minecraft:item/"), "item texture must use the frame loader: " + file);
                 assertReadablePng("assets/minecraft/textures/" + file.substring("minecraft:".length()), file);
             } else {
                 assertTrue(file.startsWith("justtiers:"), "unexpected namespace: " + file);

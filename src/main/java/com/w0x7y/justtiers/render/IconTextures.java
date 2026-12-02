@@ -15,27 +15,30 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Optional;
 
-/**
- * Bridges {@link PixelArt.CompositeIcon} to Minecraft's {@link ResourceManager} during
- * bitmap font loading. Only handles synthetic {@code justtiers:textures/composite/*.png}
- * identifiers, and still yields to any resource pack that explicitly overrides one.
- */
-public final class CompositeIcons {
+/** Resolves item and composite textures for the Just-Tiers bitmap font. */
+public final class IconTextures {
 
     public static Optional<InputStream> open(ResourceManager manager, Identifier textureId) throws IOException {
         if (!JustTiers.MOD_ID.equals(textureId.getNamespace())) {
             return Optional.empty();
         }
-        Optional<CompositeIcon> composite = CompositeIcon.fromTexturePath(textureId.getPath());
-        if (composite.isEmpty()) {
-            return Optional.empty();
+        String path = textureId.getPath();
+        Grid icon;
+        if (path.startsWith("textures/item/")) {
+            Optional<Resource> item = manager.getResource(textureId)
+                    .or(() -> manager.getResource(Identifier.withDefaultNamespace(path)));
+            if (item.isEmpty()) {
+                return Optional.empty();
+            }
+            icon = readGrid(item.get(), true);
+        } else {
+            Optional<CompositeIcon> composite = CompositeIcon.fromTexturePath(path);
+            if (composite.isEmpty() || manager.getResource(textureId).isPresent()) {
+                return Optional.empty();
+            }
+            icon = composite.get().compose(ref -> readGrid(manager, ref));
         }
-        // Let an explicit resource-pack texture win when one exists.
-        if (manager.getResource(textureId).isPresent()) {
-            return Optional.empty();
-        }
-        Grid composed = composite.get().compose(ref -> readGrid(manager, ref));
-        return Optional.of(new ByteArrayInputStream(PixelArt.encodePng(composed)));
+        return Optional.of(new ByteArrayInputStream(PixelArt.encodePng(icon)));
     }
 
     private static Optional<Grid> readGrid(ResourceManager manager, TextureRef ref) throws IOException {
@@ -44,10 +47,15 @@ public final class CompositeIcons {
         if (resource.isEmpty()) {
             return Optional.empty();
         }
-        try (InputStream in = resource.get().open();
+        return Optional.of(readGrid(resource.get(), ref.path().startsWith("item/")));
+    }
+
+    private static Grid readGrid(Resource resource, boolean itemTexture) throws IOException {
+        try (InputStream in = resource.open();
              NativeImage image = NativeImage.read(in)) {
             int width = image.getWidth();
-            int height = image.getHeight();
+            // Vertically stacked item frames start with a square at the top of the sheet.
+            int height = itemTexture ? Math.min(width, image.getHeight()) : image.getHeight();
             int[] argb = new int[width * height];
             for (int y = 0; y < height; y++) {
                 int row = y * width;
@@ -55,10 +63,10 @@ public final class CompositeIcons {
                     argb[row + x] = image.getPixel(x, y);
                 }
             }
-            return Optional.of(new Grid(width, height, argb));
+            return new Grid(width, height, argb);
         }
     }
 
-    private CompositeIcons() {
+    private IconTextures() {
     }
 }

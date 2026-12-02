@@ -2,7 +2,7 @@ package com.w0x7y.justtiers.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.w0x7y.justtiers.render.CompositeIcons;
+import com.w0x7y.justtiers.render.IconTextures;
 import net.minecraft.client.gui.font.providers.BitmapProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -23,11 +23,11 @@ public class BitmapProviderMixin {
                     target = "Lnet/minecraft/server/packs/resources/ResourceManager;open(Lnet/minecraft/resources/Identifier;)Ljava/io/InputStream;"
             )
     )
-    private InputStream justtiers$openCompositeIcon(
+    private InputStream justtiers$openIconTexture(
             ResourceManager manager, Identifier id, Operation<InputStream> original) throws IOException {
-        Optional<InputStream> composite = CompositeIcons.open(manager, id);
-        if (composite.isPresent()) {
-            return composite.get();
+        Optional<InputStream> icon = IconTextures.open(manager, id);
+        if (icon.isPresent()) {
+            return icon.get();
         }
         return original.call(manager, id);
     }

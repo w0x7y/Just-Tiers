@@ -175,7 +175,7 @@ never reaches the icon font, and do not invent a placeholder codepoint.
 
 Adding a gamemode updates the Java registry and `tools/gen_font_provider.py` (mapping to a
 built-in `minecraft:` texture identifier or a runtime composite in `render/model/PixelArt` /
-`render/CompositeIcons` hooked via `BitmapProviderMixin`).
+`render/IconTextures` hooked via `BitmapProviderMixin`).
 Registering a previously discovered slug needs no data migration.
 Run the generator, then `./gradlew check`; the resource contract checks glyph identities,
 provider counts, readable textures (`minecraft:` references and runtime composite recipes)

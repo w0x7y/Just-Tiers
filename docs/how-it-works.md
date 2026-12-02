@@ -23,8 +23,9 @@ yet is left out of the badge. The tab list and chat are unchanged.
 ### Gamemode icons
 
 Gamemode glyphs live in a private `justtiers:icons` bitmap font so they cannot collide with
-`minecraft:default` or resource packs. Most gamemodes point directly at built-in `minecraft:`
-texture identifiers. Five icons (`pot`, `debuff`, `speed`, `spear_mace`/`spearmace` and
+`minecraft:default` or resource packs. Most gamemodes use built-in Minecraft textures.
+The font uses the top square of any tall item texture, with the texture's width as the frame size.
+Five icons (`pot`, `debuff`, `speed`, `spear_mace`/`spearmace` and
 `elytraspear`) are composited in memory at font-load time from the active resource packs, combining
 tinted potion layers or weapon and elytra sprites unless a resource pack explicitly provides
 `assets/justtiers/textures/composite/<name>.png`.
