@@ -5,12 +5,12 @@ import org.gradle.api.tasks.SourceSetContainer
 @Suppress("UNCHECKED_CAST")
 val target = extra["minecraftTarget"] as Map<String, String>
 val generatedJava = layout.buildDirectory.dir("generated/sources/minecraft/java")
-val prepareMinecraftSources = tasks.register<Sync>("prepareMinecraftSources") {
+val generatedJustConfigApi = layout.buildDirectory.dir("generated/sources/justConfigApi/java")
+fun Sync.prepare(source: String, target: Map<String, String>) {
     inputs.property("sourceStrategy", target.getValue("source_strategy"))
     inputs.property("screenEvent", target.getValue("screen_event"))
     inputs.file("gradle/compatibility.gradle.kts")
-    from("src/main/java")
-    into(generatedJava)
+    from(source)
     filteringCharset = "UTF-8"
     filesMatching("**/DownloadHud.java") {
         val event = target.getValue("screen_event")
@@ -39,8 +39,20 @@ val prepareMinecraftSources = tasks.register<Sync>("prepareMinecraftSources") {
                 .replace("protected void renderContents(", "protected void renderWidget(") }
     }
 }
+val prepareMinecraftSources = tasks.register<Sync>("prepareMinecraftSources") {
+    prepare("src/main/java", target)
+    into(generatedJava)
+}
+val prepareJustConfigApi = tasks.register<Sync>("prepareJustConfigApi") {
+    prepare("src/justConfigApi/java", target)
+    into(generatedJustConfigApi)
+}
 extensions.getByType<SourceSetContainer>().named("main") {
     java.setSrcDirs(listOf(generatedJava))
 }
+extensions.getByType<SourceSetContainer>().named("justConfigApi") {
+    java.setSrcDirs(listOf(generatedJustConfigApi))
+}
 tasks.named("compileJava") { dependsOn(prepareMinecraftSources) }
+tasks.named("compileJustConfigApiJava") { dependsOn(prepareJustConfigApi) }
 tasks.named("sourcesJar") { dependsOn(prepareMinecraftSources) }

@@ -90,6 +90,7 @@ public final class PlayerLookupScreen extends Screen {
     private static final String SITE_SEPARATOR = " · ";
     private static final int SKIN_SIZE = 64;
 
+    private final Screen parent;
     private MinecraftLookupSession session;
     private EditBox nameField;
     private Button lookupButton;
@@ -108,8 +109,19 @@ public final class PlayerLookupScreen extends Screen {
     private int iconWidth;
 
     public PlayerLookupScreen(String name) {
+        this(name, null);
+    }
+
+    /** {@code parent} comes back when this screen closes. Without one the game does. */
+    public PlayerLookupScreen(String name, Screen parent) {
         super(Component.translatable("justtiers.lookup.header", name));
         this.session = MinecraftLookupSession.start(name);
+        this.parent = parent;
+    }
+
+    @Override
+    public void onClose() {
+        minecraft.setScreenAndShow(parent);
     }
 
     @Override

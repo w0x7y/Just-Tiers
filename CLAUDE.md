@@ -147,6 +147,14 @@ invalidation. Saving an unchanged interval must preserve the existing countdown.
 Test these policies with real temporary config files and TierCache, using a controlled
 timer rather than sleeping.
 
+`gui/JustConfigIntegration` lists the same settings in the menu of Just Config, an optional mod in
+`../Just-Config`. `src/justConfigApi/java` holds signature-only copies of the two classes it calls. They
+are compiled against and never packaged, so extend them when you call something new, and match the real
+signatures. Load the integration only when `justconfig` is installed, and keep the `LinkageError` guard in
+`JustTiersClient`, because another version of Just Config may lack a method. Edits there go through
+`settings().edit`, and the menu calls `save` itself. Every row needs a name key and may have a gray line at
+that key plus `.about`, about 35 characters long.
+
 Keep unavailable controls visible with an accurate explanation. `gui/state/ControlAvailability`
 gives every config row one `Reason`: the screen grays the row unless it is `AVAILABLE` and
 picks its description from that same reason. Use focusable controls

@@ -15,6 +15,11 @@ final class Colors {
         return 0xFF000000 | rgb;
     }
 
+    /** The same ARGB color at a share of its opacity, from 0 to 1. */
+    static int fade(int argb, float opacity) {
+        return Math.round((argb >>> 24) * opacity) << 24 | argb & 0xFFFFFF;
+    }
+
     private Colors() {
     }
 }

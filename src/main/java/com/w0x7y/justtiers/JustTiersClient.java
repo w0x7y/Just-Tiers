@@ -59,7 +59,11 @@ public class JustTiersClient implements ClientModInitializer {
         JustTiersKeybinds.register();
         DownloadHud.register();
         if (FabricLoader.getInstance().isModLoaded("justconfig")) {
-            JustConfigIntegration.register();
+            try {
+                JustConfigIntegration.register();
+            } catch (LinkageError error) {
+                JustTiers.LOGGER.warn("Just Config is a version this one does not know, so its menu has no page for Just Tiers", error);
+            }
         }
 
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(

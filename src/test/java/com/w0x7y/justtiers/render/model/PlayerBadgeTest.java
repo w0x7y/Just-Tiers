@@ -49,6 +49,21 @@ class PlayerBadgeTest {
         }
     }
 
+    @Test
+    void theBestTierIsTheHighestOneTheBadgeShows() {
+        FakeTierView view = new FakeTierView(new NametagSettings(true,
+                Set.of(Source.PVPTIERS, Source.SUBTIERS), Map.of(), false, NametagStyle.DEFAULT, false))
+                .answering(Source.PVPTIERS, Map.of("crystal", new Tier(3, true, false), "axe", new Tier(1, true, true)))
+                .answering(Source.SUBTIERS, Map.of("bow", new Tier(2, false, false)))
+                .answering(Source.NOVATIERS, Map.of("axe", new Tier(1, true, false)));
+
+        // One better tier is retired and the other is from a site that is off.
+        assertEquals("LT2", Badge.best(view, ACCOUNT).orElseThrow().tier().label());
+        assertTrue(Badge.best(view, OFFLINE).isEmpty());
+        view.settings(new NametagSettings(false, Set.of(Source.PVPTIERS), Map.of(), true, NametagStyle.DEFAULT, false));
+        assertTrue(Badge.best(view, ACCOUNT).isEmpty());
+    }
+
     /** Real accounts have version-4 UUIDs. */
     private static final UUID ACCOUNT = UUID.fromString("11111111-1111-4111-8111-111111111111");
     /** Offline-sites and NPC entities get version-3 ones, and are on no leaderboard. */

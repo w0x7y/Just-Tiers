@@ -7,9 +7,11 @@ import com.w0x7y.justtiers.resolve.TierResolver;
 import com.w0x7y.justtiers.tier.Source;
 import com.w0x7y.justtiers.tier.Tier;
 
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.IntUnaryOperator;
@@ -79,6 +81,14 @@ public record Badge(List<Segment> segments, BadgePosition position) {
         return of(TierResolver.resolve(settings.enabledSources(), tiersBySource,
                 settings.selectedGamemodes(), settings.showRetired(), settings.preferSelected()),
                 settings.style());
+    }
+
+    /** The best of the tiers this player's badge shows, for a place with room for only one. */
+    public static Optional<ResolvedTier> best(TierView view, UUID uuid) {
+        NametagSettings settings = view.settings();
+        return TierResolver.resolve(settings.enabledSources(), answers(view, settings, uuid),
+                        settings.selectedGamemodes(), settings.showRetired(), settings.preferSelected())
+                .stream().min(Comparator.comparing(ResolvedTier::tier));
     }
 
     /**

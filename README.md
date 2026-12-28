@@ -8,8 +8,8 @@ Just-Tiers is a client-side Fabric mod, so there's nothing to install on the ser
 
 ![Live tiers on ranked players' nametags](Modrinth/gallery/nametags.jpg)
 
-Just-Tiers 1.2.5 updates the mod icon to the flat Rime vector style and aligns the Mod Menu display name to Just Tiers.
-It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.2.5.md)
+Just-Tiers 1.3.0 adds all of its settings to the menu of Just Config, an optional mod for all the Just mods.
+It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.3.0.md)
 
 ## What you get
 
@@ -96,7 +96,13 @@ old settings stay in place and you see an error. A command that can't save warns
 lasts only for this session.
 
 With Just Config installed, the same settings are also in its menu, next to those of the other Just
-mods. Press Right Shift to open it. Changes there apply at once and are saved to the same file.
+mods. Press Right Shift to open it. Changes there apply at once and are saved to the same file. The
+menu can also:
+
+- turn nametag tiers on or off with one click on the mod's name
+- show your own best tier under your name, picked by the same rules as on your nametag
+- open the player lookup and bring you back when you close it
+- move and resize the NovaTiers download bar
 
 | Palette | PvPTiers | PvPHQ | SubTiers | NovaTiers |
 |---|---|---|---|---|
@@ -167,6 +173,7 @@ adds it.
 Just-Tiers has no analytics. It only contacts:
 
 - **PvPTiers, PvPHQ and SubTiers**, sending the account UUID of a player on screen or one you look up.
+  With Just Config installed, opening its menu sends your own, to show your best tier there.
 - **NovaTiers**, downloading its whole list in one request with no player ID in it.
 - **Mojang**, to turn a typed name into a UUID when the tab list can't, and through Minecraft to
   load skins on the lookup screen.
@@ -201,8 +208,7 @@ toggles. See [the API guide](docs/api.md) for setup, threading and network detai
 ## Building from source
 
 You need JDK 25 on your PATH or in `JAVA_HOME`. Gradle downloads any other compiler a target needs,
-such as Java 21 for 1.21.10 and 1.21.11. Run `./gradlew publishToMavenLocal` in the Just Config
-repository first, because the build needs its JARs. The finished mod works without Just Config.
+such as Java 21 for 1.21.10 and 1.21.11. Neither the build nor the finished mod needs Just Config.
 
 ```bash
 git clone https://github.com/w0x7y/Just-Tiers.git

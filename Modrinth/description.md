@@ -8,6 +8,8 @@ See players' PvP tiers from PvPTiers, PvPHQ, SubTiers and NovaTiers right on the
 - **Look anyone up.** See every gamemode a player is ranked in, on every site.
 - **Make it yours.** Pick gamemodes, colors and where the badge goes. Icons use Minecraft's
   built-in textures and runtime composites, so they follow your active resource packs.
+- **One menu, if you like.** With the optional Just Config mod, every setting is also in one menu with
+  the other Just mods, and your own best tier shows under your name there.
 - **Client-side.** Nothing to install on the server.
 - **Open source, no analytics.** Releases are built by public
   [GitHub Actions](https://github.com/w0x7y/Just-Tiers/actions/workflows/release.yml).
@@ -39,7 +41,7 @@ The [README](https://github.com/w0x7y/Just-Tiers#readme) lists every command, ga
 
 ## Privacy
 
-No analytics. The mod sends account UUIDs to PvPTiers, PvPHQ and SubTiers, downloads NovaTiers'
+No analytics. The mod sends account UUIDs of players you see or look up to PvPTiers, PvPHQ and SubTiers, downloads NovaTiers'
 full list, and asks Mojang for names and skins. Like any website, they see your IP address.
 Turning a site off stops its nametag lookups, but the NovaTiers list keeps updating, and refresh
 or retries can make extra requests.

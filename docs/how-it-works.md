@@ -97,6 +97,12 @@ Custom color controls are available in the Custom palette. Palette colors reach 
 previews, pickers and the NovaTiers progress bar, and the palette controls stay available while
 nametag display is off. Icon artwork keeps its own colors.
 
+With Just Config installed, its menu lists the same settings. There a change applies at once and there
+is no Save or Cancel. The menu writes the file when you release the mouse, and Ctrl+Z takes a change
+back. Its Preview row uses the same invented tiers, but your own best tier under your name is real. The
+switch on the mod's card is the same setting as Show tiers in nametags. The NovaTiers progress bar becomes
+a box you can move and resize, and starts in its usual corner.
+
 ## Config file
 
 Enum values are saved in lowercase and read case-insensitively. Missing settings get defaults. A
@@ -130,6 +136,9 @@ The mod's own API requests use a versioned Just-Tiers User-Agent. Minecraft cont
 skin requests and can cache skin data on disk. The mod writes its settings file and diagnostic logs,
 and `/justtiers debug` replaces your clipboard with its report. Chat, inventory and the server address
 are never sent to the leaderboard APIs.
+
+While Just Config's menu is open, the mod also looks up your own account UUID, to show your best tier
+under your name. That request follows the same switches, cache and account check as a nametag.
 
 Disabling nametag tiers stops automatic per-player lookups, and each site toggle stops them for that
 site. Lookup screens still work, and NovaTiers' startup, scheduled and requested downloads continue

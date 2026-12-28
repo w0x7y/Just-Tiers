@@ -9,7 +9,9 @@ import com.w0x7y.justtiers.config.Palette;
 import com.w0x7y.justtiers.gui.state.ControlAvailability;
 import com.w0x7y.justtiers.gui.state.ControlAvailability.Reason;
 import com.w0x7y.justtiers.render.Icons;
+import com.w0x7y.justtiers.render.LiveTierView;
 import com.w0x7y.justtiers.render.Nametags;
+import com.w0x7y.justtiers.render.model.Badge;
 import com.w0x7y.justtiers.render.model.BadgePosition;
 import com.w0x7y.justtiers.tier.Gamemode;
 import com.w0x7y.justtiers.tier.Gamemodes;
@@ -17,6 +19,7 @@ import com.w0x7y.justtiers.tier.Source;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -38,10 +41,14 @@ public final class JustConfigIntegration {
 
     public static void register() {
         Page page = JustConfig.page(JustTiers.MOD_ID, JustTiersClient.settings()::save);
-        toggle(page, "justtiers.option.enabled", JustTiersConfig::isEnabled, JustTiersConfig::setEnabled);
+        page.category("justtiers.menu.category")
+                .badge(JustConfigIntegration::ownTier)
+                .onOff(() -> config().isEnabled(), on -> edit(JustTiersConfig::setEnabled, on));
         page.info("justtiers.menu.preview", () -> config().isEnabled() ? Nametags.compose(
                 config().nametagSettings().previewBadge(System.currentTimeMillis()), PreviewName.component())
-                : PreviewName.component());
+                : PreviewName.component())
+                .screen("justtiers.menu.lookup", Component.translatable("justtiers.menu.lookup.text"),
+                        menu -> new PlayerLookupScreen(Minecraft.getInstance().getUser().getName(), menu));
         toggle(page, "justtiers.option.showRetired", JustTiersConfig::isShowRetired, JustTiersConfig::setShowRetired)
                 .locked(locked(ControlAvailability::showRetired));
         toggle(page, "justtiers.option.hideOwnBadge", JustTiersConfig::isHideOwnBadge, JustTiersConfig::setHideOwnBadge)
@@ -50,7 +57,7 @@ public final class JustConfigIntegration {
         for (Source source : Source.ALL) {
             toggle(page, "justtiers.option.site", config -> config.isSiteEnabled(source),
                     (config, on) -> config.setSiteEnabled(source, on))
-                    .name(Component.translatable("justtiers.option.site", source.displayName()))
+                    .name(source.id(), Component.translatable("justtiers.option.site", source.displayName()))
                     .locked(locked(ControlAvailability::sites));
         }
         page.gap();
@@ -68,7 +75,7 @@ public final class JustConfigIntegration {
         for (Source source : Source.ALL) {
             page.color("justtiers.option.customColor", source.defaultColor(), () -> config().getCustomColor(source),
                             color -> edit((config, next) -> config.setCustomColor(source, next), color))
-                    .name(Component.translatable("justtiers.option.customColor", source.displayName()))
+                    .name(source.id(), Component.translatable("justtiers.option.customColor", source.displayName()))
                     .locked(locked(ControlAvailability::customColors));
         }
         page.gap();
@@ -79,7 +86,7 @@ public final class JustConfigIntegration {
             choice(page, "justtiers.option.gamemode", Gamemodes.of(source).stream().map(Gamemode::slug).toList(),
                     slug -> gamemode(source, slug), config -> config.selectedGamemode(source),
                     (config, slug) -> config.setSelectedGamemode(source, slug))
-                    .name(Component.translatable("justtiers.option.gamemode", source.displayName()))
+                    .name(source.id(), Component.translatable("justtiers.option.gamemode", source.displayName()))
                     .locked(locked(state -> state.reasonFor(source), source.displayName()));
         }
         page.gap();
@@ -87,8 +94,6 @@ public final class JustConfigIntegration {
                 JustTiersConfig::getTierCacheMinutes, JustTiersConfig::setTierCacheMinutes);
         choice(page, "justtiers.option.novaRefresh", INTERVALS, JustConfigIntegration::interval,
                 JustTiersConfig::getNovaRefreshMinutes, JustTiersConfig::setNovaRefreshMinutes);
-        toggle(page, "justtiers.option.downloadProgress", JustTiersConfig::isShowDownloadProgress,
-                JustTiersConfig::setShowDownloadProgress);
         page.button("justtiers.option.refresh", Component.translatable("justtiers.option.refresh.text"),
                         JustConfigIntegration::refresh)
                 .about(() -> Component.translatable(refreshState))
@@ -96,8 +101,25 @@ public final class JustConfigIntegration {
                         ? Component.translatable(refreshState) : null)
                 .info("justtiers.menu.indexed", () -> Component.literal(
                         String.valueOf(JustTiersClient.novaSource().indexedPlayerCount())))
+                .gap();
+        toggle(page, "justtiers.option.downloadProgress", JustTiersConfig::isShowDownloadProgress,
+                JustTiersConfig::setShowDownloadProgress);
+        // Starts where it has always been, in the bottom right corner and about as big.
+        DownloadHud.look = JustConfig.box(DownloadHud.ID, Component.translatable("justtiers.menu.downloadBox"),
+                1, 1, 0.3, 0.07, DownloadHud::paint);
+        page.box(DownloadHud.look)
                 .gap()
                 .key(JustTiersKeybinds.openConfig());
+    }
+
+    /** The player's best tier, picked by the same rules as on their nametag, or null while there is none to show. */
+    private static Component ownTier() {
+        return Badge.best(LiveTierView.INSTANCE, Minecraft.getInstance().getUser().getProfileId())
+                .map(best -> {
+                    MutableComponent text = Component.empty();
+                    if (config().isShowIcons()) Icons.of(best.gamemode()).ifPresent(icon -> text.append(icon).append(" "));
+                    return text.append(best.tier().label() + " " + best.gamemode().displayName());
+                }).orElse(null);
     }
 
     private static JustTiersConfig config() {

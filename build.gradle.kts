@@ -37,8 +37,6 @@ repositories {
     maven("https://api.modrinth.com/maven") {
         content { includeGroup("maven.modrinth") }
     }
-    // Run ./gradlew publishToMavenLocal in ../Just-Config first.
-    mavenLocal { content { includeGroup("com.justconfig") } }
     maven("https://maven.fabricmc.net/")
     maven("https://maven.terraformersmc.com/releases/")
     // YACL's org.quiltmc.parsers transitives are not mirrored to Maven Central.
@@ -56,12 +54,6 @@ dependencies {
     add(modImplementation, targetProperty("yacl_dependency"))
     // Only loaded when ModMenu is installed.
     add(if (remapped) "modCompileOnly" else "compileOnly", targetProperty("modmenu_dependency"))
-    // Only loaded when Just Config is installed. One of its JARs covers 26.1, 26.1.1 and 26.1.2.
-    val justConfigTarget = if (minecraftVersion.startsWith("26.1")) "26.1" else minecraftVersion
-    add(if (remapped) "modCompileOnly" else "compileOnly",
-            "com.justconfig:just-config:${property("just_config_version")}+$justConfigTarget") {
-        (this as ModuleDependency).isTransitive = false
-    }
     compileOnly("io.github.llamalad7:mixinextras-common:0.5.4")
     annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4")
 
@@ -75,6 +67,13 @@ tasks.test {
     // ResourceContractTest also checks translation keys assembled by the client code.
     inputs.dir("src/main/java")
 }
+
+// The parts of Just Config's API this mod calls, without their code. They are compiled against and
+// never packaged, so a build needs no Just Config. The real mod brings its own when it is installed.
+val justConfigApi = sourceSets.create("justConfigApi") {
+    compileClasspath += configurations.compileClasspath.get()
+}
+sourceSets.main { compileClasspath += justConfigApi.output }
 
 // API renames are applied to a generated copy; the authored source stays on 26.2.
 apply(from = "gradle/compatibility.gradle.kts")
