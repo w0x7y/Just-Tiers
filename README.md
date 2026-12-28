@@ -95,6 +95,9 @@ changes, Cancel throws them away and Undo goes back to your saved settings. If s
 old settings stay in place and you see an error. A command that can't save warns that its change
 lasts only for this session.
 
+With Just Config installed, the same settings are also in its menu, next to those of the other Just
+mods. Press Right Shift to open it. Changes there apply at once and are saved to the same file.
+
 | Palette | PvPTiers | PvPHQ | SubTiers | NovaTiers |
 |---|---|---|---|---|
 | Default | `#FFFF55` yellow | `#D2D2D2` gray | `#55FFFF` cyan | `#AA55FF` purple |
@@ -198,7 +201,8 @@ toggles. See [the API guide](docs/api.md) for setup, threading and network detai
 ## Building from source
 
 You need JDK 25 on your PATH or in `JAVA_HOME`. Gradle downloads any other compiler a target needs,
-such as Java 21 for 1.21.10 and 1.21.11.
+such as Java 21 for 1.21.10 and 1.21.11. Run `./gradlew publishToMavenLocal` in the Just Config
+repository first, because the build needs its JARs. The finished mod works without Just Config.
 
 ```bash
 git clone https://github.com/w0x7y/Just-Tiers.git

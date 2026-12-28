@@ -8,6 +8,7 @@ import com.w0x7y.justtiers.command.JustTiersCommands;
 import com.w0x7y.justtiers.config.JustTiersConfig;
 import com.w0x7y.justtiers.download.DownloadProgress;
 import com.w0x7y.justtiers.gui.DownloadHud;
+import com.w0x7y.justtiers.gui.JustConfigIntegration;
 import com.w0x7y.justtiers.gui.JustTiersKeybinds;
 import com.w0x7y.justtiers.lookup.LookupHistory;
 import com.w0x7y.justtiers.settings.RefreshLifecycle;
@@ -57,6 +58,9 @@ public class JustTiersClient implements ClientModInitializer {
         JustTiersCommands.register();
         JustTiersKeybinds.register();
         DownloadHud.register();
+        if (FabricLoader.getInstance().isModLoaded("justconfig")) {
+            JustConfigIntegration.register();
+        }
 
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(
                 new net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.EndTick() {

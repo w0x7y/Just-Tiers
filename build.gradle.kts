@@ -37,6 +37,8 @@ repositories {
     maven("https://api.modrinth.com/maven") {
         content { includeGroup("maven.modrinth") }
     }
+    // Run ./gradlew publishToMavenLocal in ../Just-Config first.
+    mavenLocal { content { includeGroup("com.justconfig") } }
     maven("https://maven.fabricmc.net/")
     maven("https://maven.terraformersmc.com/releases/")
     // YACL's org.quiltmc.parsers transitives are not mirrored to Maven Central.
@@ -54,6 +56,12 @@ dependencies {
     add(modImplementation, targetProperty("yacl_dependency"))
     // Only loaded when ModMenu is installed.
     add(if (remapped) "modCompileOnly" else "compileOnly", targetProperty("modmenu_dependency"))
+    // Only loaded when Just Config is installed. One of its JARs covers 26.1, 26.1.1 and 26.1.2.
+    val justConfigTarget = if (minecraftVersion.startsWith("26.1")) "26.1" else minecraftVersion
+    add(if (remapped) "modCompileOnly" else "compileOnly",
+            "com.justconfig:just-config:${property("just_config_version")}+$justConfigTarget") {
+        (this as ModuleDependency).isTransitive = false
+    }
     compileOnly("io.github.llamalad7:mixinextras-common:0.5.4")
     annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4")
 

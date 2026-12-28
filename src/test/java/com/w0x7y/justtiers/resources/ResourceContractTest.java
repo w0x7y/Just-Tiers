@@ -185,6 +185,12 @@ class ResourceContractTest {
                 while (boxes.find()) required.add(boxes.group(1) + ".desc");
             }
         }
+        // Just Config shows this line below the setting it belongs to and skips one that is missing.
+        for (String key : translations.keySet()) {
+            if (key.startsWith("justtiers.option.") && key.endsWith(".about")) {
+                assertTrue(required.contains(key.substring(0, key.length() - ".about".length())), "no such setting: " + key);
+            }
+        }
         for (String key : required) {
             assertTrue(translations.containsKey(key), "missing English translation: " + key);
             assertFalse(translations.get(key).isBlank(), "empty English translation: " + key);

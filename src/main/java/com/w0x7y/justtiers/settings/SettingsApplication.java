@@ -41,10 +41,20 @@ public final class SettingsApplication {
 
     /** Persistence failure is reported after the edit and its effects become live. */
     public void editSession(Consumer<JustTiersConfig> edit) {
+        edit(edit);
+        save();
+    }
+
+    /** Makes an edit live without saving it, for a menu that saves after a run of edits. */
+    public void edit(Consumer<JustTiersConfig> edit) {
         JustTiersConfig candidate = draft();
         edit.accept(candidate);
         publish(candidate);
-        candidate.save(path);
+    }
+
+    /** Saves the active settings. Failure keeps them live and can be retried. */
+    public void save() {
+        active.save(path);
     }
 
     private void publish(JustTiersConfig candidate) {

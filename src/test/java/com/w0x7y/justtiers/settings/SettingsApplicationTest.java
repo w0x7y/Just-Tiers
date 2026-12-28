@@ -140,6 +140,19 @@ class SettingsApplicationTest {
         assertEquals(2, downloads.size());
     }
 
+    @Test void editIsLiveAtOnceAndReachesDiskOnlyWithASaveThatCanBeRetried() throws Exception {
+        Path blocked = blockedDestination();
+        SettingsApplication settings = application(blocked);
+        settings.edit(config -> config.setEnabled(false));
+        assertFalse(settings.active().isEnabled());
+        assertThrows(UncheckedIOException.class, settings::save);
+        assertFalse(settings.active().isEnabled());
+        Files.delete(blocked.resolve("previous.json"));
+        Files.delete(blocked);
+        settings.save();
+        assertFalse(JustTiersConfig.load(blocked).isEnabled());
+    }
+
     @Test void changedIntervalCancelsOldCountdown() {
         SettingsApplication settings = application(directory.resolve("justtiers.json"));
         timer.advance(20);

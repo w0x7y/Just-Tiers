@@ -71,6 +71,10 @@ public final class JustTiersKeybinds {
         pending.set(screen);
     }
 
+    static KeyMapping openConfig() {
+        return openConfig;
+    }
+
     private static Supplier<Screen> configScreen() {
         // No parent: the key and the command both fire from gameplay, so closing the
         // config should drop straight back into the world.
