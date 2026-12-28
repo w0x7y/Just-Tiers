@@ -8,8 +8,8 @@ Just-Tiers is a client-side Fabric mod, so there's nothing to install on the ser
 
 ![Live tiers on ranked players' nametags](Modrinth/gallery/nametags.jpg)
 
-Just-Tiers 1.2.4 fixes gamemode icons that use animated item textures.
-It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.2.4.md)
+Just-Tiers 1.2.5 updates the mod icon to the flat Rime vector style and aligns the Mod Menu display name to Just Tiers.
+It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.2.5.md)
 
 ## What you get
 

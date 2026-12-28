@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "justtiers",
   "version": "${version}",
-  "name": "Just-Tiers",
+  "name": "Just Tiers",
   "icon": "assets/justtiers/icon.png",
   "description": "Displays a player's PvP tier in their nametag, from PvPTiers, PvPHQ, SubTiers and NovaTiers.",
   "authors": ["Idan Gilboa"],
