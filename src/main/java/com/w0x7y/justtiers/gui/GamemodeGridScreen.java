@@ -145,8 +145,7 @@ public final class GamemodeGridScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics,
-                                   int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
 
         graphics.centeredText(font, title, width / 2, TITLE_Y, Colors.opaque(SiteColors.of(source)));

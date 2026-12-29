@@ -14,6 +14,8 @@ version to CI, release and dry-run matrices and the release artifact count.
 | 26.1.2 | 25 | Unobfuscated |
 | 26.2 | 25 | Unobfuscated |
 | 26.3 | 25 | Unobfuscated |
+| 26.4 | 25 | Unobfuscated |
+| 26.4.1 | 25 | Unobfuscated |
 
 Use the normal JAR from `build/<version>/libs/`. The 1.21.10 and 1.21.11 development JARs live
 separately in `devlibs/` and cannot be installed in a normal Fabric instance.
@@ -30,7 +32,7 @@ continuation lines and duplicate or unknown keys are rejected. Every profile dec
 | `loader_version` | Exact Fabric Loader used to build and run development clients |
 | `loader_min_version` | Minimum Loader allowed by the packaged mod |
 | `mapping_strategy` | `intermediary` remaps the installable JAR; `official` uses unobfuscated names |
-| `source_strategy` | `native` keeps authored names; `legacy_render` applies older rendering/helper names; `legacy_render_1_21_10` also applies the 1.21.10 resource, outline and button-method names |
+| `source_strategy` | `native` keeps authored names; `native_26_4` applies the drawing and widget changes of 26.4; `legacy_render` applies older rendering/helper names; `legacy_render_1_21_10` also applies the 1.21.10 resource, outline and button-method names |
 | `screen_event` | Fabric screen event for the download overlay |
 | `fabric_api_version` | Pinned Fabric API version |
 | `yacl_dependency`, `modmenu_dependency` | Pinned Maven coordinates, including version |
@@ -51,6 +53,9 @@ is needed by the pinned YACL release. Loader 0.19.3 reproduced a startup
 `ClassCastException` in `FactoryRedirectWrapperMixinTransformer`; compilation alone
 did not catch it. Other targets retain their existing Loader 0.19 minimum.
 
+Minecraft 26.4 and 26.4.1 require Fabric Loader 0.20.0 or newer, because Fabric API for 26.4 refuses
+older ones. Building them needs Loom 1.19 and Gradle 9.8 or newer.
+
 ## Shared source
 
 Edit `src/main/java`. `prepareMinecraftSources` copies it to the selected target's
@@ -61,19 +66,24 @@ source and the conversion script so changes invalidate Gradle's cached output.
 The 1.21.10 and 1.21.11 builds convert GUI extraction names to those versions' rendering names,
 plus Fabric's older command and key-binding helpers. The title-screen download
 overlay uses `afterRender` on 1.21.10/1.21.11, `afterExtract` on 26.1.x and `afterForeground`
-on 26.2/26.3. The badge, cache, API, lookup and settings logic remains shared.
+from 26.2 on. The badge, cache, API, lookup and settings logic remains shared.
 
 The 1.21.10 profile explicitly selects additional conversions to `ResourceLocation`,
 `submitOutline` and the button's `renderWidget` override. This preserves one authored
 implementation while compiling against its older APIs.
 
 `LiveLabelState` keeps configuration labels dynamic on both YACL 3.8 and 3.9.
+In 26.4 the graphics object holds the mouse position and the frame time, so drawing methods no longer take
+them. `native_26_4` removes those arguments and reads the same values at the start of each method. For
+that to match, keep the arguments of a drawing method on one line in the authored source.
+
 Keyboard bindings and link confirmation use overloads available on every target.
 No runtime reflection or optional mixin injection is used to hide incompatible APIs.
 
 The 26.3 YACL and ModMenu coordinates use pinned Modrinth version IDs because their
 releases were available there before Maven Central. The selected YACL release is
-3.9.7+26.3-fabric and ModMenu is 21.0.0. Other targets retain ordinary Maven coordinates.
+3.9.7+26.3-fabric and ModMenu is 21.0.0. For 26.4 and 26.4.1 they are 3.9.12+26.4-fabric and
+22.0.0-rc.3, since ModMenu has no final release for 26.4 yet. Other targets retain ordinary Maven coordinates.
 
 ## Verification
 

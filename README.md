@@ -8,8 +8,8 @@ Just-Tiers is a client-side Fabric mod, so there's nothing to install on the ser
 
 ![Live tiers on ranked players' nametags](Modrinth/gallery/nametags.jpg)
 
-Just-Tiers 1.3.0 adds all of its settings to the menu of Just Config, an optional mod for all the Just mods.
-It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.3.0.md)
+Just-Tiers 1.3.0 adds Minecraft 26.4 and 26.4.1. It runs on every release from 1.21.10 through 26.4.1.
+[Release notes](docs/releases/v1.3.0.md)
 
 ## What you get
 
@@ -22,7 +22,7 @@ It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.3.0.
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19 or newer.
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19 or newer. Minecraft 26.4 needs 0.20 or newer.
 2. Put the Just-Tiers JAR for your exact Minecraft version in your `mods` folder, along with
    [Fabric API](https://modrinth.com/mod/fabric-api) and
    [YetAnotherConfigLib](https://modrinth.com/mod/yacl) (YACL) for the same version.
@@ -34,6 +34,7 @@ It runs on Minecraft 1.21.10 through 26.3. [Release notes](docs/releases/v1.3.0.
 | 26.1, 26.1.1, 26.1.2 | 25 | 0.19+ | 3.9.4+ for 26.1 |
 | 26.2 | 25 | 0.19+ | 3.9.4+ for 26.2 |
 | 26.3 | 25 | 0.19.5+ | 3.9.7+ for 26.3 |
+| 26.4, 26.4.1 | 25 | 0.20+ | 3.9.12+ for 26.4 |
 
 Use the JAR without `-sources` or `-dev` in its name. Exact dependency pins are in
 [gradle/targets](gradle/targets).
@@ -95,8 +96,8 @@ changes, Cancel throws them away and Undo goes back to your saved settings. If s
 old settings stay in place and you see an error. A command that can't save warns that its change
 lasts only for this session.
 
-With Just Config installed, the same settings are also in its menu, next to those of the other Just
-mods. Press Right Shift to open it. Changes there apply at once and are saved to the same file. The
+Just-Tiers is ready for Just Config, an optional mod with one menu for all the Just mods. Just Config
+isn't out yet. With it installed, the same settings are also in its menu, which opens with Right Shift. Changes there apply at once and are saved to the same file. The
 menu can also:
 
 - show your nametag above the settings while you change them

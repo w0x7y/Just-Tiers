@@ -114,8 +114,7 @@ public final class NametagPreviewController implements Controller<Component> {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics,
-                                       int mouseX, int mouseY, float delta) {
+        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
             Dimension<Integer> dim = getDimension();
             NametagSettings current = state.get();
 

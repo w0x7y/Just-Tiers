@@ -1,8 +1,8 @@
 import net.fabricmc.loom.api.LoomGradleExtensionAPI
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17.21" apply false
-    id("net.fabricmc.fabric-loom-remap") version "1.17.21" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.19.7" apply false
     id("com.modrinth.minotaur") version "2.9.0"
     id("java")
 }

@@ -157,11 +157,12 @@ changes on October 9, 2026; see the [publication review](releases/v1.1.7-publish
 
 ## Version 1.3.0 checks
 
-All seven targets passed `build` and `verify_artifact.py`. The packaged JARs then ran in a normal game
-with Just Config 0.5.0, on each of the seven versions. An automated trial changed and reset every setting
+All nine targets passed `build` and `verify_artifact.py`. The packaged JARs then ran in a normal game
+with Just Config 0.5.0, on each of the nine versions. An automated trial changed and reset every setting
 in its menu, turned the mod off and on and checked the saved file, compared the player's own best tier
-with live answers, opened the lookup and went back, and moved the download bar. On 26.3 and 26.2 the same
-JARs also ran without Just Config, where the settings, a lookup and the download bar worked as before.
+with live answers, opened the lookup and went back, and moved the download bar. On 26.4.1, 26.4,
+26.3 and 26.2 the same JARs also ran without Just Config, where the settings, a lookup and the download bar
+worked as before. On 26.4.1 another player's nametag showed live tiers with their icons.
 Not checked: Windows, macOS, Vulkan, online-mode servers, ModMenu and spoken narration.
 
 ## Setup

@@ -17,6 +17,28 @@ fun Sync.prepare(source: String, target: Map<String, String>) {
         filter { line: String -> line.replace("ScreenEvents.afterForeground(", "ScreenEvents.$event(") }
     }
     val strategy = target.getValue("source_strategy")
+    if (strategy == "native_26_4") {
+        // 26.4 keeps the mouse and the frame time inside the graphics object.
+        val drawing = Regex("(void (?:extractRenderState|extractWidgetRenderState|extractContents)\\(GuiGraphicsExtractor graphics), int mouseX, int mouseY, float delta\\) \\{")
+        val renames = mapOf(
+            ".extractRenderState(graphics, mouseX, mouseY, delta)" to ".extractRenderState(graphics)",
+            ".extractRenderState(graphics, DeltaTracker.ZERO)" to ".extractRenderState(graphics)",
+            ".extractRenderState(graphics, deltaTracker)" to ".extractRenderState(graphics)",
+            "GuiGraphicsExtractor graphics, DeltaTracker deltaTracker)" to "GuiGraphicsExtractor graphics)",
+            "HudElement look = (graphics, delta) ->" to "HudElement look = graphics ->",
+            "(openScreen, graphics, mouseX, mouseY, delta) ->" to "(openScreen, graphics) ->",
+            "net.minecraft.client.renderer.RenderPipelines" to "net.minecraft.client.gui.GuiPipeline",
+            "RenderPipelines.GUI_TEXTURED" to "GuiPipeline.TEXTURED",
+            "button.visible = false;" to "button.setVisible(false);",
+            "button.visible = i < strip.entries().size();" to "button.setVisible(i < strip.entries().size());",
+            "!button.visible)" to "!button.isVisible())",
+            ".isHoveredOrFocused()" to ".isHighlighted()",
+            "narrationPriority()" to "narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger)"
+        )
+        filter { line: String -> renames.entries.fold(drawing.replace(line,
+                "$1) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float delta = graphics.partialTicks();")) {
+            text, (from, to) -> text.replace(from, to) } }
+    }
     if (strategy in setOf("legacy_render", "legacy_render_1_21_10")) {
         val renames = mapOf(
             "GuiGraphicsExtractor" to "GuiGraphics",

@@ -8,8 +8,6 @@ See players' PvP tiers from PvPTiers, PvPHQ, SubTiers and NovaTiers right on the
 - **Look anyone up.** See every gamemode a player is ranked in, on every site.
 - **Make it yours.** Pick gamemodes, colors and where the badge goes. Icons use Minecraft's
   built-in textures and runtime composites, so they follow your active resource packs.
-- **One menu, if you like.** With the optional Just Config mod, every setting is also in one menu with
-  the other Just mods, and your own best tier shows under your name there.
 - **Client-side.** Nothing to install on the server.
 - **Open source, no analytics.** Releases are built by public
   [GitHub Actions](https://github.com/w0x7y/Just-Tiers/actions/workflows/release.yml).
@@ -24,6 +22,7 @@ YetAnotherConfigLib (YACL) for the same version. ModMenu is optional.
 | 1.21.10, 1.21.11 | 21 | 0.19+ | 3.8.2+ |
 | 26.1 to 26.2 | 25 | 0.19+ | 3.9.4+ |
 | 26.3 | 25 | 0.19.5+ | 3.9.7+ |
+| 26.4, 26.4.1 | 25 | 0.20+ | 3.9.12+ |
 
 ## Getting started
 
