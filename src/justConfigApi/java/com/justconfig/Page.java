@@ -11,7 +11,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
-/** Signatures of the real class in Just Config 0.4.0. Only for the compiler, so nothing here runs. */
+/** Signatures of the real class in Just Config 0.5.0. Only for the compiler, so nothing here runs. */
 public final class Page {
     public Page onOff(Supplier<Boolean> get, Consumer<Boolean> set) {
         throw new AssertionError();
@@ -22,6 +22,10 @@ public final class Page {
     }
 
     public Page badge(Supplier<Component> badge) {
+        throw new AssertionError();
+    }
+
+    public Page preview(JustConfig.Content preview) {
         throw new AssertionError();
     }
 

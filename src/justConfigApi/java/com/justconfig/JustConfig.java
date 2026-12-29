@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-/** Signatures of the real class in Just Config 0.4.0. Only for the compiler, so nothing here runs. */
+/** Signatures of the real class in Just Config 0.5.0. Only for the compiler, so nothing here runs. */
 public final class JustConfig {
     @FunctionalInterface
     public interface Content {

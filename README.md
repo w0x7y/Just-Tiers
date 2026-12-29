@@ -99,6 +99,7 @@ With Just Config installed, the same settings are also in its menu, next to thos
 mods. Press Right Shift to open it. Changes there apply at once and are saved to the same file. The
 menu can also:
 
+- show your nametag above the settings while you change them
 - turn nametag tiers on or off with one click on the mod's name
 - show your own best tier under your name, picked by the same rules as on your nametag
 - open the player lookup and bring you back when you close it

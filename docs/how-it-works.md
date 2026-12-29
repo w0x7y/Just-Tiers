@@ -99,7 +99,7 @@ nametag display is off. Icon artwork keeps its own colors.
 
 With Just Config installed, its menu lists the same settings. There a change applies at once and there
 is no Save or Cancel. The menu writes the file when you release the mouse, and Ctrl+Z takes a change
-back. Its Preview row uses the same invented tiers, but your own best tier under your name is real. The
+back. The nametag above the settings uses the same invented tiers, but your own best tier under your name is real. The
 switch on the mod's card is the same setting as Show tiers in nametags. The NovaTiers progress bar becomes
 a box you can move and resize, and starts in its usual corner.
 

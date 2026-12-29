@@ -18,6 +18,8 @@ import com.w0x7y.justtiers.tier.Gamemodes;
 import com.w0x7y.justtiers.tier.Source;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -44,9 +46,7 @@ public final class JustConfigIntegration {
         page.category("justtiers.menu.category")
                 .badge(JustConfigIntegration::ownTier)
                 .onOff(() -> config().isEnabled(), on -> edit(JustTiersConfig::setEnabled, on));
-        page.info("justtiers.menu.preview", () -> config().isEnabled() ? Nametags.compose(
-                config().nametagSettings().previewBadge(System.currentTimeMillis()), PreviewName.component())
-                : PreviewName.component())
+        page.preview(JustConfigIntegration::paintNametag)
                 .screen("justtiers.menu.lookup", Component.translatable("justtiers.menu.lookup.text"),
                         menu -> new PlayerLookupScreen(Minecraft.getInstance().getUser().getName(), menu));
         toggle(page, "justtiers.option.showRetired", JustTiersConfig::isShowRetired, JustTiersConfig::setShowRetired)
@@ -110,6 +110,21 @@ public final class JustConfigIntegration {
         page.box(DownloadHud.look)
                 .gap()
                 .key(JustTiersKeybinds.openConfig());
+    }
+
+    /** The player's nametag as the settings make it, on the dark plate it has above their head. */
+    private static boolean paintNametag(GuiGraphicsExtractor graphics, int x, int y, int width, int height,
+                                        float opacity) {
+        Component tag = config().isEnabled() ? Nametags.compose(
+                config().nametagSettings().previewBadge(System.currentTimeMillis()), PreviewName.component())
+                : PreviewName.component();
+        Font font = Minecraft.getInstance().font;
+        int left = x + (width - font.width(tag)) / 2;
+        int top = y + (height - font.lineHeight) / 2;
+        graphics.fill(left - 2, top - 2, left + font.width(tag) + 2, top + font.lineHeight + 1,
+                Colors.fade(0x80000000, opacity));
+        graphics.text(font, tag, left, top, Colors.fade(0xFFFFFFFF, opacity));
+        return true;
     }
 
     /** The player's best tier, picked by the same rules as on their nametag, or null while there is none to show. */

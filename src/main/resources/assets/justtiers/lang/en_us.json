@@ -140,7 +140,6 @@
   "justtiers.option.novaRefresh.about": "Downloads the full list, 1.7 MB",
   "justtiers.option.downloadProgress.about": "Only while NovaTiers downloads",
   "justtiers.menu.category": "PvP",
-  "justtiers.menu.preview": "Preview",
   "justtiers.menu.lookup": "Look up a player",
   "justtiers.menu.lookup.about": "Starts with you",
   "justtiers.menu.lookup.text": "Open",

@@ -158,7 +158,7 @@ changes on October 9, 2026; see the [publication review](releases/v1.1.7-publish
 ## Version 1.3.0 checks
 
 All seven targets passed `build` and `verify_artifact.py`. The packaged JARs then ran in a normal game
-with Just Config 0.4.0, on each of the seven versions. An automated trial changed and reset every setting
+with Just Config 0.5.0, on each of the seven versions. An automated trial changed and reset every setting
 in its menu, turned the mod off and on and checked the saved file, compared the player's own best tier
 with live answers, opened the lookup and went back, and moved the download bar. On 26.3 and 26.2 the same
 JARs also ran without Just Config, where the settings, a lookup and the download bar worked as before.
@@ -215,7 +215,7 @@ on PATH or through JAVA_HOME.
 
 - Without it, the settings, commands and download bar must work as before, and the log must hold no
   warning about it.
-- With it, change every row in the menu, close it, and compare `config/justtiers.json`. Turn the mod off
+- With it, change every row in the menu and watch the preview above the settings, close it, and compare `config/justtiers.json`. Turn the mod off
   by its name: badges disappear and your own tier leaves the menu.
 - Open the lookup from the menu and leave it with Escape and with Done. Both must lead back.
 - Move and resize the download bar in the layout editor, then press Refresh and watch it there.
